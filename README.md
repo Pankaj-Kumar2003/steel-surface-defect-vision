@@ -8,6 +8,15 @@ The trained model classifies steel surface images into one of six defect categor
 
 ---
 
+## Live Demo
+
+- **Streamlit app:** [Open the live defect detector](https://steel-surface-defect-vision.streamlit.app/)
+- **API health:** [Check API status](https://steel-surface-defect-vision.onrender.com/health)
+
+The API runs on Render's free tier and may take 50 seconds or more to wake after inactivity.
+
+---
+
 # Problem Statement
 
 Manual inspection of steel surfaces is time-consuming, expensive, and prone to human error. Automated visual inspection using Deep Learning helps manufacturers improve quality control by detecting defects quickly and consistently.
