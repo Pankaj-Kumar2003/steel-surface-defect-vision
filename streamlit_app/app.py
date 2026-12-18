@@ -6,7 +6,7 @@ import os
 import time
 
 #just because running code in local and also in docker so it adjust both
-BASE_URL = os.getenv("API_URL", "http://127.0.0.1:8000")  
+BASE_URL = st.secrets.get("API_URL", os.getenv("API_URL", "http://127.0.0.1:8000"))
 PREDICT_URL = f"{BASE_URL}/predict"
 
 

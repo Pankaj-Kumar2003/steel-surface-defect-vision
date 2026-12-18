@@ -284,7 +284,8 @@ steel_defect_project/
 │
 ├── streamlit_app/
 │   ├── app.py
-│   └── requirements_app.txt
+│   ├── requirements_app.txt
+│   └── requirements.txt
 │
 ├── Dockerfile/
 │   ├── Dockerfile.api
@@ -300,6 +301,32 @@ steel_defect_project/
 ├── README.md
 └── .dockerignore
 ```
+
+---
+
+## Cloud Deployment
+
+The Streamlit interface calls the FastAPI service, so deploy the API first and configure its URL in Streamlit.
+
+### Deploy the API on Render
+
+Create a Render Web Service from this repository's `main` branch, using the repository root as the root directory:
+
+- Build command: `pip install -r api/requirements_api.txt`
+- Start command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
+- Health check path: `/health`
+
+After deployment, verify `https://<your-api-service>.onrender.com/health` reports `"status": "ok"` and `"model_loaded": true`.
+
+### Deploy the interface on Streamlit Community Cloud
+
+Create an app from this repository's `main` branch with `streamlit_app/app.py` as the entrypoint. In the app settings, add this secret using your Render service's base URL (without `/predict`):
+
+```toml
+API_URL = "https://<your-api-service>.onrender.com"
+```
+
+The Streamlit app installs dependencies from `streamlit_app/requirements.txt`. Once deployed, its `*.streamlit.app` URL is the shareable interface link.
 
 ---
 
